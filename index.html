@@ -330,7 +330,7 @@ window.addEventListener('DOMContentLoaded', async () => {
   }
 
   supa.auth.onAuthStateChange(async (event, session) => {
-    if(event === 'SIGNED_IN' && session?.user){
+    if(event === 'SIGNED_IN' && session?.user && !user){
       user = session.user;
       document.getElementById('loadscreen').style.display='flex';
       document.getElementById('authscreen').style.display='none';
